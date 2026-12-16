@@ -385,11 +385,8 @@ example : ¬ Integrable (fun _ ↦ 1 : ℝ → ℝ) := by
   intro h
   rw [integrable_const_iff] at h
   simp at h
-  sorry
--- #loogle (_ : MeasureTheory.Measure _) Set.univ, (⊤ : ENNReal)
-
-
-
+  rw [isFiniteMeasure_iff, volume_univ] at h
+  contradiction
 
 /-
 We can take the integrals for functions intro a Banach space.
