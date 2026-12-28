@@ -101,6 +101,30 @@ theorem Hasse_Minkowski_two (a b : ℚ) (ha: a ≠ 0) (hb : b ≠ 0):
       assumption
     · linear_combination -a*hr
 
+    theorem Hasse_Minkowski_three (a b c : ℚ) (ha: a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0):
+      (∃ x y z : ℚ, (x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0) ∧ a * x^2 + b * y^2 + c * z^2 = 0) ↔
+      (∃ x y z : ℝ, (x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0) ∧ a * x^2 + b * y^2 + c * z^2 = 0) ∧
+      (∀ (p : ℕ) [Fact p.Prime], ∃ x y z : ℚ_[p],
+        (x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0) ∧ (a:ℚ_[p]) * x^2+b*y^2+c*z^2=0) := by
+        constructor
+        · rintro ⟨x, y, z, h1, h2⟩
+          constructor
+          · use x
+            use y
+            use z
+            constructor
+            · exact mod_cast h1
+            · exact mod_cast h2
+          · intro p h3
+            use x
+            use y
+            use z
+            constructor
+            · exact mod_cast h1
+            · exact mod_cast h2
+        · sorry
+
+
 -- https://math.mit.edu/classes/18.782/2013fa/LectureNotes11.pdf
 -- what i want to show
     -- 1. y ≠ 0 (otherwise a·x² = 0, so x = 0 too, contradicting h5)

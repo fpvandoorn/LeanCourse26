@@ -46,5 +46,5 @@
       "**/.lake/**": true
     },
     "search.useIgnoreFiles": true,
-    "chat.disableAIFeatures": true
+    "chat.disableAIFeatures": false
 }
